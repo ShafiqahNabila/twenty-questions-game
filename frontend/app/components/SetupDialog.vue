@@ -111,7 +111,8 @@ const close = () => {
       <section class="setup-section">
         <div class="setup-label"><KeyRound :size="16" /> OpenAI API key <span class="req">required</span></div>
         <div class="password-wrap">
-          <input v-model="apiKey" :type="showKey ? 'text' : 'password'" autocomplete="off" spellcheck="false"
+          <input v-model="apiKey" :type="showKey ? 'text' : 'password'" name="openai-api-key" autocomplete="new-password"
+                 data-lpignore="true" data-1p-ignore spellcheck="false"
                  :placeholder="status?.key_masked ? `Saved: ${status.key_masked} (leave empty to keep)` : 'sk-…'" />
           <button type="button" class="reveal" :aria-label="showKey ? 'Hide key' : 'Show key'" @click="showKey = !showKey">
             <EyeOff v-if="showKey" :size="18" /><Eye v-else :size="18" />
@@ -140,9 +141,9 @@ const close = () => {
         <p class="setup-help">Only needed if you want <b>Forgot password</b> to work. The game sends reset links from this address.
           Use an <b>app password</b>, not your normal email password (Gmail: Google Account → Security → 2-Step Verification → App passwords).</p>
         <label>Email address</label>
-        <input v-model="email" type="email" autocomplete="off" placeholder="you@gmail.com" />
+        <input v-model="email" type="email" name="smtp-email" autocomplete="off" placeholder="you@gmail.com" />
         <label>Email app password</label>
-        <input v-model="appPassword" type="password" autocomplete="off"
+        <input v-model="appPassword" type="password" name="smtp-app-password" autocomplete="new-password" data-lpignore="true" data-1p-ignore
                :placeholder="status?.mail_enabled ? 'Saved (leave empty to keep)' : '16-character app password'" />
         <button type="button" class="text-link small-link" @click="otherProvider = !otherProvider">
           {{ otherProvider ? 'Use the usual server for my provider' : 'Other provider? Set server and port' }}
@@ -170,6 +171,7 @@ const close = () => {
       </div>
       <p v-if="!keyReady" class="setup-foot">Save and play unlocks after <b>Test key</b> passes.</p>
       <p class="setup-foot">Your key is stored only on this computer and is never shown again in full.</p>
+      <p v-if="!firstRun" class="setup-foot">Running from source? Values in <code>.env</code> take priority over what you save here.</p>
     </div>
   </div>
 </template>
