@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Twenty Questions
+Comment=Guess the secret in twenty yes/no questions
+Exec=TwentyQuestions
+Icon=twenty-questions
+Categories=Game;
+Terminal=false

@@ -1,84 +1,88 @@
-# Twenty Questions — Nuxt 4 + FastAPI + PostgreSQL
+# Twenty Questions
 
-A full-stack implementation of the supplied Twenty Questions LangGraph game. The Nuxt 4 frontend provides account screens, player dashboard, game room, leaderboard and profile management. The FastAPI backend connects to the existing LangGraph engine and PostgreSQL.
+Twenty Questions is a guessing game. The game secretly picks one of ten things (an animal, a food, an object or a place)
+and tells you only its category. You have **20 moves** to work out what it is. Each move is a yes/no question, a guess or
+your one hint. An AI host answers every question with one word: **yes**, **no**, **sometimes** or **unclear**. Plain code,
+not the AI, picks the secret, checks your guess and counts your moves. Players have their own accounts. Each player gets a
+permanent game ID, saved games and a spot on the leaderboard.
 
-## Architecture
+## Play the game (no programming needed)
 
-- **Frontend:** Nuxt 4, Vue 3, TypeScript
-- **API:** FastAPI
-- **Game engine:** LangGraph + LangChain/OpenAI (the uploaded `twenty` modules are included under `backend/twenty/`)
-- **Database:** PostgreSQL 16
-- **Game persistence:** LangGraph `PostgresSaver` checkpoints plus relational game records
-- **Authentication:** JWT access token; Argon2id password hashes
+![The first-run pop-up](docs/setup-popup.png)
 
-## 1. Start PostgreSQL
+1. **Download** the installer for your computer from the [Releases page](../../releases/latest):
+   - Windows 10 or 11 (64-bit): `TwentyQuestions-Setup-<version>.exe`
+   - Linux (64-bit, Ubuntu 22.04+ or Debian 12+): `TwentyQuestions-<version>.AppImage`
+2. **Run it.**
+   - Windows: double-click the file, then click Next and Finish. If Windows says *"Windows protected your PC"*, click
+     **More info**, then **Run anyway**. The installer is safe, but it is not code-signed.
+   - Linux: right-click the file, choose Properties, then Permissions, and tick *Allow executing file as program*. Then
+     double-click it. In a terminal you can run `chmod +x TwentyQuestions-*.AppImage` instead.
+3. **Open the game** from the Start menu or the desktop icon (Windows), or double-click the AppImage (Linux). A small
+   *Twenty Questions is running* window appears and your browser opens the game. **Closing that window stops the game.**
+4. **First time only:** paste your OpenAI API key, press **Test key** and then **Save and play**. Add an email address and
+   an *app password* only if you want **Forgot password** to work. Otherwise press **Skip email**.
+5. **Create an account and play.**
 
-Install Docker Desktop, then from this project folder:
+### The rules
 
-```bash
-docker compose up -d postgres
-```
+| Rule | What happens |
+|---|---|
+| The secret | One of ten things: elephant, penguin, pizza, banana, bicycle, guitar, umbrella, pyramid, moon, telescope. You are told its category |
+| Your moves | Ask a yes/no question, make a guess, or use your hint |
+| The budget | Every move uses one of your 20 moves, including a wrong guess and the hint |
+| Answers | The host answers with exactly one word: yes, no, sometimes or unclear |
+| Guessing | A right guess wins at once. "an elephant", "the bike" and plurals all count |
+| The hint | Unlocks after 10 moves and can be used once. It never says the answer |
+| Winning | Guess correctly within 20 moves. Your score for the game is **21 minus the moves you used** |
+| Losing | Your 20th move passes without a right guess. The host then reveals the secret |
+| Typing | A question or guess must be 2 to 200 characters |
 
-Or use an existing PostgreSQL database and update `DATABASE_URL`.
+### Controls
 
-## 2. Configure and start the backend (Windows PowerShell)
+- Type in the box and press **Enter** (or the arrow button) to send.
+- Switch between **Ask a question** and **Make a guess** above the box.
+- **Reveal my hint** is on the right. It lights up once you have used 10 moves.
+- The game is saved after every move. Close the browser whenever you like: **Play game** picks up where you stopped.
+  **Start a fresh game** abandons the current one.
+- **Leaderboard** ranks players by points, then wins. **My profile** lets you change your username or password, see your
+  permanent game ID, open Settings or delete your account. The gear icon at the top also opens Settings.
 
-```powershell
-cd backend
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-```
+### Your OpenAI key and what it costs
 
-Edit `backend/.env`:
+The game uses **your own** OpenAI key, and OpenAI charges **your** account for each answer. With `gpt-4o-mini` a full
+game costs about **$<AVERAGE COST PER GAME from submission/cost_report.md>** (19 model calls). Get a key at
+<https://platform.openai.com/api-keys>; you need a little prepaid credit on the account. The key never leaves your
+computer except to go to OpenAI. After you save it, the game only ever shows it masked (the last four characters).
 
-- Set `DATABASE_URL` to your PostgreSQL connection string.
-- Replace `JWT_SECRET` with a long random secret.
-- Set `OPENAI_API_KEY` and `OPENAI_MODEL` to enable the real AI host.
-- Configure SMTP values to send password-reset emails. Without SMTP, the backend logs the reset link in the terminal for local development only.
+### Where your data lives
 
-Run:
+| | Windows | Linux |
+|---|---|---|
+| Settings (key, email) | `%APPDATA%\TwentyQuestions\settings.json` | `~/.config/twenty-questions/settings.json` (only you can read it) |
+| Accounts, games, leaderboard | `%APPDATA%\TwentyQuestions\twenty.db` | `~/.config/twenty-questions/twenty.db` |
 
-```powershell
-uvicorn app:app --host 127.0.0.1 --port 8401 --reload
-```
+Installing a newer version keeps your data and settings.
 
-The API creates its relational tables and LangGraph checkpoint tables on startup. Check `http://127.0.0.1:8401/health` and `http://127.0.0.1:8401/docs`.
+### Uninstall
 
-## 3. Start the Nuxt frontend
+- **Windows:** Settings, then Apps, then *Twenty Questions*, then Uninstall. You will be asked *"Also remove my data?"*.
+  The default is **No**.
+- **Linux:** delete the AppImage file. To remove your data too, delete the folder `~/.config/twenty-questions`.
 
-Open a second terminal at the project root:
+### Troubleshooting
 
-```powershell
-Copy-Item .env.example .env
-npm install
-npm run dev
-```
+| Problem | Try this |
+|---|---|
+| The page does not open | Look for the *Twenty Questions is running* window and click **Open the game**. You can also type the address it shows (for example `http://127.0.0.1:8401`) into your browser |
+| "Key rejected" or "no credit" | OpenAI refused the key (wrong, revoked or out of credit). The settings pop-up opens by itself. Paste a working key, press **Test key**, then **Save and play** |
+| Port in use | Another copy of the game is probably running, so close it. If something else uses port 8401, the game picks a free port and opens that one |
+| I want to change my key | Click the gear icon at the top or **My profile**, then **Open settings** |
+| Forgot password is not shown | Password reset is off until you add an email and app password in Settings. Without email, a forgotten password cannot be recovered |
+| Linux: the AppImage does not start | Run it from a terminal to see the message. On some systems you need `sudo apt install libfuse2` (Ubuntu 22.04) or `libfuse2t64` (Ubuntu 24.04) |
 
-The root `.env.example` sets `NUXT_PUBLIC_API_BASE=http://127.0.0.1:8401`. Open the local URL shown by Nuxt (normally `http://localhost:3001`).
+## For developers
 
-## Implemented API features
-
-- Register, login, logout, forgot password, reset password
-- Argon2id password hashing; JWT-protected player/game routes
-- Server-generated unique `TQ-XXXXXXXXXX` player ID backed by a PostgreSQL UNIQUE constraint
-- Username update and authenticated password change
-- Create, read and play games; enforce game ownership
-- Twenty-move limit and hint unlock/one-use rules from the supplied game engine
-- Persistent LangGraph state using PostgreSQL checkpoints
-- Persisted game records and history
-- All-time, monthly and weekly leaderboard from completed games
-
-## Notes before deployment
-
-1. Set a strong `JWT_SECRET`; never commit either `.env` file.
-2. Configure SMTP before using password reset outside local development.
-3. Add HTTPS, reverse-proxy limits, monitoring and rate limiting before public deployment. This classroom starter does not yet include a distributed login rate limiter.
-4. The LangGraph Postgres checkpointer stores graph state/checkpoints. The `games` table stores ownership, category, status, move count and a queryable history copy. Both use the same thread ID.
-5. Use a managed PostgreSQL backup strategy. Do not expose the database port publicly.
-6. The game secret is kept server-side and only returned after the game is won or lost.
-
-## Existing project files
-
-The original Python files are included in `backend/twenty/`. A small correction was made in `llm.py` so it calls `openai_settings()` rather than treating the function itself as a settings dictionary.
+See [DEVELOPING.md](DEVELOPING.md) to run the game from source, test it, build the installers or contribute. See
+[ARCHITECTURE.md](ARCHITECTURE.md) for how the page talks to the backend. The cost and speed report is in
+[submission/](submission/).
