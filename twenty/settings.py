@@ -12,7 +12,7 @@ APP_SLUG = "twenty-questions"
 FROZEN = getattr(sys, "frozen", False)
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
 
-if not FROZEN:
+if not FROZEN and os.environ.get("TWENTY_NO_DOTENV") != "1":
     load_dotenv(ROOT / ".env")
 
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
