@@ -6,7 +6,7 @@ const { request } = useApi()
 
 const apiKey = ref('')
 const showKey = ref(false)
-const model = ref(status.value?.model && status.value.model !== 'practice' ? status.value.model : (status.value?.default_model || 'gpt-4o-mini'))
+const model = ref(status.value?.model && status.value.model !== 'practice' ? status.value.model : (status.value?.default_model || 'gpt-6-luna'))
 const keyState = ref<'idle' | 'testing' | 'ok' | 'bad'>('idle')
 const keyMessage = ref('')
 const testedFor = ref('')
@@ -124,7 +124,7 @@ const close = () => {
         <details class="advanced">
           <summary>Advanced</summary>
           <label>Model</label>
-          <input v-model="model" placeholder="gpt-4o-mini" />
+          <input v-model="model" placeholder="gpt-6-luna" />
           <small>Type <b>practice</b> to play free with a simple built-in host (no key needed).</small>
         </details>
         <div class="setup-row">

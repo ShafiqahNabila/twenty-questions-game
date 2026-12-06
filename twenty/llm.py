@@ -40,9 +40,12 @@ def text_of(message) -> str:
 
 def explain(error: Exception) -> HostUnavailable:
     import openai
+    if isinstance(error, openai.PermissionDeniedError) and "does not have access to model" in str(error):
+        return HostUnavailable("This key's OpenAI project cannot use that model. Open Settings, Advanced, and choose a "
+                               "model your project allows.", "key")
     if isinstance(error, (openai.AuthenticationError, openai.PermissionDeniedError)):
         return HostUnavailable("OpenAI rejected the API key. Open Settings and enter a working key.", "key")
-    if isinstance(error, openai.RateLimitError) and "insufficient_quota" in str(error):
+    if isinstance(error, openai.RateLimitError) and ("insufficient_quota" in str(error) or "credit" in str(error)):
         return HostUnavailable("The OpenAI account for this key has no credit left. Add credit or use another key.", "key")
     if isinstance(error, openai.NotFoundError):
         return HostUnavailable("OpenAI does not know that model name. Check the model in Settings.", "key")
