@@ -50,8 +50,9 @@ permanent game ID, saved games and a spot on the leaderboard.
 
 ### Your OpenAI key and what it costs
 
-The game uses **your own** OpenAI key, and OpenAI charges **your** account for each answer. With `gpt-4o-mini` a full
-game costs about **$<AVERAGE COST PER GAME from submission/cost_report.md>** (19 model calls). Get a key at
+The game uses **your own** OpenAI key, and OpenAI charges **your** account for each answer. With `gpt-6-luna` (the
+default) a full game of 19 model calls is estimated at about **$0.0005**, so 100 games cost about 5 cents (see
+[submission/estimate.md](submission/estimate.md)). Get a key at
 <https://platform.openai.com/api-keys>; you need a little prepaid credit on the account. The key never leaves your
 computer except to go to OpenAI. After you save it, the game only ever shows it masked (the last four characters).
 
@@ -75,7 +76,7 @@ Installing a newer version keeps your data and settings.
 | Problem | Try this |
 |---|---|
 | The page does not open | Look for the *Twenty Questions is running* window and click **Open the game**. You can also type the address it shows (for example `http://127.0.0.1:8401`) into your browser |
-| "Key rejected" or "no credit" | OpenAI refused the key (wrong, revoked or out of credit). The settings pop-up opens by itself. Paste a working key, press **Test key**, then **Save and play** |
+| "Key rejected", "no credit" or "does not know that model" | OpenAI refused the key (wrong, revoked or out of credit). The settings pop-up opens by itself. Paste a working key, press **Test key**, then **Save and play**. If your OpenAI project cannot use the default model, open **Advanced** and type one it can (for example `gpt-4.1-mini`) |
 | Port in use | Another copy of the game is probably running, so close it. If something else uses port 8401, the game picks a free port and opens that one |
 | I want to change my key | Click the gear icon at the top or **My profile**, then **Open settings** |
 | Forgot password is not shown | Password reset is off until you add an email and app password in Settings. Without email, a forgotten password cannot be recovered |

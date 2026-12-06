@@ -19,7 +19,7 @@ the database is an SQLite file. Run every command from the project folder. The g
    |---|---|
    | `Copy-Item .env.example .env` | `cp .env.example .env` |
 
-   Set `OPENAI_API_KEY=` and `OPENAI_MODEL=` (for example `gpt-4o-mini`). To play for free with the simple stand-in
+   Set `OPENAI_API_KEY=` and `OPENAI_MODEL=` (for example `gpt-6-luna`; use a model your OpenAI project is allowed to call). To play for free with the simple stand-in
    host, set `OPENAI_MODEL=practice` and leave the key empty.
    Tip: set `TWENTY_DATA_DIR=./.devdata` so your development database is kept apart from an installed game's data.
 
